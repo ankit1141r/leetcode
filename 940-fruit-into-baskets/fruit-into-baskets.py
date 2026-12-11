@@ -1,16 +1,33 @@
 class Solution:
     def totalFruit(self, fruits: list[int]) -> int:
-        n = len(fruits) 
-        mx_len = 0  
-        j = 0
-        mp = {}
-        for i in range(n):
-            mp[fruits[i]] = mp.get(fruits[i],0) + 1
-            while len(mp) > 2:
-                mp[fruits[j]] -= 1
-                if mp[fruits[j]] == 0:
-                    del mp[fruits[j]]
-                j += 1
-            mx_len = max(mx_len,i - j + 1)
-        return mx_len
+        def check(mid):
+            freq={}
+            left=0
+            for right in range(len(fruits)):
+                freq[fruits[right]]=freq.get(fruits[right],0)+1
+                if right-left+1>mid:
+                    freq[fruits[left]]-=1
+                    if freq[fruits[left]]==0:
+                        del freq[fruits[left]]
+                    left+=1
+                if right-left+1==mid and len(freq)<=2:
+                    return True
+            return False
+
+
+
+        if len(fruits)<=2:
+            return len(fruits)
+        low=1
+        high=len(fruits)
+        ans=0
+        while low<=high:
+            mid=low+(high-low)//2
+            if check(mid):
+                ans=mid
+                low=mid+1
+            else:
+                high=mid-1
+        return ans
+
         
