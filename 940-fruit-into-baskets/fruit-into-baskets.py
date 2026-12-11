@@ -18,7 +18,7 @@ class Solution:
 
         if len(fruits)<=2:
             return len(fruits)
-        low=1
+        low=2
         high=len(fruits)
         ans=0
         while low<=high:
