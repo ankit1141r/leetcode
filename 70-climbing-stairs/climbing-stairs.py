@@ -1,7 +1,6 @@
 class Solution:
     def climbStairs(self, n: int) -> int:
         if n <= 3: return n
-
         prev1 = 3
         prev2 = 2
         cur = 0
